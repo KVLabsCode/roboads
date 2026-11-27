@@ -3,6 +3,7 @@ export const NAV_LINKS = [
   { href: "/advertise", label: "Advertise" },
   { href: "/mission", label: "Mission" },
   { href: "/careers", label: "Careers" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export function siteUrl(): string {

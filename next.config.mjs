@@ -20,7 +20,6 @@ const nextConfig = {
       { source: "/early-access", destination: "/reserve", permanent: false },
       { source: "/brands", destination: "/advertise", permanent: false },
       { source: "/agencies", destination: "/advertise", permanent: false },
-      { source: "/contact", destination: "/advertise#book", permanent: false },
       { source: "/fleets", destination: "/", permanent: false },
       { source: "/case-studies", destination: "/", permanent: false },
       { source: "/case-studies/:slug", destination: "/", permanent: false },

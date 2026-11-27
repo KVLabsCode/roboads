@@ -39,7 +39,16 @@ const careersSchema = z.object({
   website: honeypot,
 });
 
-export const contactSchema = z.discriminatedUnion("form", [advertiseSchema, careersSchema]);
+const generalSchema = z.object({
+  form: z.literal("contact"),
+  name: text(120),
+  email,
+  company: z.string().trim().max(160, "is too long").optional().default(""),
+  message: text(4000),
+  website: honeypot,
+});
+
+export const contactSchema = z.discriminatedUnion("form", [advertiseSchema, careersSchema, generalSchema]);
 
 export type ReserveInput = z.infer<typeof reserveSchema>;
 export type ContactInput = z.infer<typeof contactSchema>;
@@ -55,6 +64,7 @@ const LABELS: Record<string, string> = {
   details: "Dates and city",
   role: "Role",
   link: "Link",
+  message: "Message",
 };
 
 export function firstError(error: z.ZodError): string {

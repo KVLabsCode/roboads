@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 
 export type SubmitState = "idle" | "sending" | "sent" | "error";
 
-const FALLBACK_ERROR = "Something went wrong. Please try again, or email hello@kovio.dev.";
+const FALLBACK_ERROR = "Something went wrong. Please try again in a moment.";
 
 export function useFormSubmit<T = unknown>(endpoint: string) {
   const [state, setState] = useState<SubmitState>("idle");

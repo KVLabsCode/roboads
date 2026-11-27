@@ -48,6 +48,19 @@ describe('POST /api/contact', () => {
     expect(notifyFounders).toHaveBeenCalledWith('Application: Monetization Lead, Ada', expect.anything(), 'a@b.co')
   })
 
+  it('subjects general contact emails with the name and company', async () => {
+    const res = await POST(req({ form: 'contact', name: 'Ada', email: 'a@b.co', company: 'Acme', message: 'Hi there' }))
+    expect(res.status).toBe(200)
+    expect(saveSubmission).toHaveBeenCalledWith('contact', expect.objectContaining({ message: 'Hi there' }), expect.any(String))
+    expect(notifyFounders).toHaveBeenCalledWith('Contact: Ada, Acme', expect.anything(), 'a@b.co')
+  })
+
+  it('requires a message on general contact', async () => {
+    const res = await POST(req({ form: 'contact', name: 'Ada', email: 'a@b.co', message: ' ' }))
+    expect(res.status).toBe(400)
+    expect(await res.json()).toEqual({ error: 'Message is required.' })
+  })
+
   it('rejects invalid input with a 400 and a readable error', async () => {
     const res = await POST(req({ ...advertise, email: 'nope' }))
     expect(res.status).toBe(400)

@@ -85,6 +85,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url: session.url });
   } catch (err) {
     console.error("[kovio] reserve failed", err);
-    return NextResponse.json({ error: "We could not start checkout. Please try again, or email hello@kovio.dev." }, { status: 500 });
+    return NextResponse.json({ error: "We could not start checkout. Please try again in a moment." }, { status: 500 });
   }
 }

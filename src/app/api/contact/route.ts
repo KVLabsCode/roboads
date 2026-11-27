@@ -20,6 +20,21 @@ function notice(input: ContactInput) {
       }),
     };
   }
+  if (input.form === "contact") {
+    const subject = `Contact: ${input.name}${input.company ? `, ${input.company}` : ""}`;
+    return {
+      subject,
+      email: FounderNotice({
+        title: subject,
+        fields: [
+          { label: "Name", value: input.name },
+          { label: "Email", value: input.email, href: `mailto:${input.email}` },
+          ...(input.company ? [{ label: "Company", value: input.company }] : []),
+          { label: "Message", value: input.message },
+        ],
+      }),
+    };
+  }
   const subject = `Application: ${input.role}, ${input.name}`;
   return {
     subject,
@@ -57,5 +72,5 @@ export async function POST(req: NextRequest) {
   }
   // The database is the safety net for email; if it is down, only succeed when the email actually goes out.
   if (await logged(`${input.form} email`, send())) return NextResponse.json({ ok: true });
-  return NextResponse.json({ error: "We could not send that. Please try again, or email hello@kovio.dev." }, { status: 500 });
+  return NextResponse.json({ error: "We could not send that. Please try again in a moment." }, { status: 500 });
 }
